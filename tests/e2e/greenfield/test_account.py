@@ -143,10 +143,8 @@ async def test_multi_transfer():
 
     async with GreenfieldClient(network_configuration=network_configuration, key_manager=key_manager) as client:
         await client.async_init()
-        secondary_key_manager = KeyManager(
-            private_key="7fbd2ec270bdbe03c280a55077850a7300b805824f7c92db3d8e6b3baa100b94"
-        )
-        third_key_manager = KeyManager(private_key="52c4dca5a23e98ded55aad551a69475e6d20d07bd261351d96ea07e0d20caa13")
+        secondary_key_manager = KeyManager()
+        third_key_manager = KeyManager()
         details = [
             TransferDetails(to_address=secondary_key_manager.address, amount="1"),
             TransferDetails(to_address=third_key_manager.address, amount="1"),
